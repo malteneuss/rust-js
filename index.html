@@ -3,18 +3,11 @@
   <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
 </head>
 <body>
-  <!-- Include our glue code --> 
-  <script src='./pkg/my_wasm_library.js'></script>
-  <!-- Include our glue code --> 
-  <script>
-    window.addEventListener('load', async () => {
-      // Load the wasm file
-      await wasm_bindgen('./pkg/my_wasm_library_bg.wasm');
-      // Once it's loaded the `wasm_bindgen` object is populated 
-      // with the functions defined in our Rust code
-      const greeting = wasm_bindgen.excited_greeting("Ryan")
-      console.log(greeting)
-    });
+  <!-- Import the ESM glue code as a ES6 module, requires "wasm-pack build --target web" -->
+  <script type="module">
+    import init, { greet } from "./pkg/rust_js.js";
+    await init();
+    greet("User");
   </script>
 </body>
 </html>

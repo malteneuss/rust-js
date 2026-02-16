@@ -9,6 +9,6 @@ fn main() {
 
     #[wasm_bindgen]
     pub fn greet(name: &str) {
-        alert(&format!("Hello2, {name}!"));
+        alert(&format!("Hello, {name}!"));
     }
 }
